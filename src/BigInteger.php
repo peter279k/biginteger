@@ -13,6 +13,7 @@ use GMP;
 use PHPMath\BigInteger\Exception\InvalidProbabilityFactorException;
 use PHPMath\BigInteger\Exception\InvalidValueException;
 use PHPMath\BigInteger\Exception\NotInvertibleException;
+use ReflectionClass;
 use ValueError;
 
 use function floor;
@@ -88,7 +89,14 @@ final readonly class BigInteger
      */
     private static function fromGmp(GMP $gmp): self
     {
-        return new self(gmp_strval($gmp));
+        static $reflection = null;
+
+        $reflection ??= new ReflectionClass(self::class);
+
+        $instance = $reflection->newInstanceWithoutConstructor();
+        $instance->handle = $gmp;
+
+        return $instance;
     }
 
     /**
