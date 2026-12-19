@@ -92,6 +92,7 @@ final readonly class BigInteger
         /** @var ReflectionClass<self>|null $reflection */
         static $reflection = null;
 
+        // It deliberately bypasses the constructor, so any future constructor invariant must be mirrored here.
         $reflection ??= new ReflectionClass(self::class);
 
         $instance = $reflection->newInstanceWithoutConstructor();
